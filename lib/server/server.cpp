@@ -42,6 +42,9 @@ static void register_data_display_css_route();
 static void register_websocket_js_route();
 static void register_scheduler_js_route();
 
+// js external liberys
+static void register_charts_js_route();
+
 static void register_status_route();
 
 static void register_firmware_upload_route();
@@ -87,6 +90,7 @@ void server_init(){
     // JS specsific files
     register_websocket_js_route();
     register_scheduler_js_route();
+    register_charts_js_route();
 
     // JSON file handler
     register_status_route();
@@ -157,6 +161,8 @@ static void register_diagnostics_route(){
         }
 
         server.streamFile(file, "text/html");
+
+        file.close();
 
     });
 }
@@ -355,7 +361,6 @@ static void register_controler_js_route(){
         server.streamFile(file, "application/javascript"); 
 
         file.close();
-
     });
 }
 
@@ -373,7 +378,6 @@ static void register_data_display_js_route(){
         server.streamFile(file, "application/javascript"); 
 
         file.close();
-
     });
 }
 
@@ -436,9 +440,29 @@ static void register_main_menu_route(){
         }
 
         server.streamFile(file, "text/html");
+
+        file.close();
     });
 }
+//=============================================================================*
+// Java script libary routes 
+//=============================================================================*
 
+static void register_charts_js_route(){
+
+    server.on("/javascript/vendor/chart.umd.min.js", HTTP_GET, [](){
+
+        File file = LittleFS.open("/javascript/vendor/chart.umd.min.js", "r");
+
+        if(!file){
+            server.send(500, "text/plane", "Failed to open /javascript/vendor/chart.umd.min.js");
+        }
+
+        server.streamFile(file, "application/javascript");
+
+        file.close();
+    });
+}
 
 //=============================================================================*
 // JSON file handler Route

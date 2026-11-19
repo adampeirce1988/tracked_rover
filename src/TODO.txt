@@ -1,4 +1,4 @@
-test status: code compiles with 0 errors & untested on ESP.  
+feat: complete sensor data dashboard telemetry and graph integration  
 
 PlatformIO command to Load littleFS files: pio run -t uploadfs
 

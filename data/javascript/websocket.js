@@ -79,7 +79,7 @@ function connectWebSocket(){
 
         // Reject null arrays and non-object values before updating the telemetry 
         if(data === null || typeof data !== "object" || Array.isArray(data)){
-            consle.error("Invalid telemetry format: expected a JSON object"); 
+            console.error("Invalid telemetry format: expected a JSON object"); 
             return; 
         }
 

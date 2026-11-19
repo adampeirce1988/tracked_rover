@@ -1,0 +1,251 @@
+# ESP-Nexus
+## UI Design Specification & Change Log
+
+**Document purpose:** Central reference for the visual design, styling conventions and design decisions used throughout the ESP-Nexus web interface.
+
+**Status:** Draft – Design direction under review  
+**Version:** 0.1  
+**Last updated:** 16 November 2026
+
+---
+
+# 1. Design Philosophy
+
+ESP-Nexus is an embedded vehicle control and telemetry interface.
+
+The visual design should reflect an industrial instrumentation system rather than a conventional consumer website.
+
+The interface should be:
+
+- Clean and uncluttered.
+- Dark, with a restrained cool-grey colour palette.
+- Easy to read at a glance.
+- Consistent across all pages.
+- Functional on mobile devices.
+- Visually informative without unnecessary decoration.
+
+**Core principle:** Information should be easy to identify without the interface competing for attention.
+
+---
+
+# 2. Colour Palette
+
+The existing dark theme provides a starting point. The proposed direction is to move towards a cooler, more neutral grey palette.
+
+| Purpose | Colour | Hex |
+|---|---|---|
+| Main background | Dark charcoal | `#111827` |
+| Panel background | Slate charcoal | `#1F2937` |
+| Secondary surface | Dark slate | `#273449` |
+| Primary text | Cool white | `#F3F4F6` |
+| Secondary text | Cool grey | `#9CA3AF` |
+| Data readings | Soft silver | `#D1D5DB` |
+| Borders | Muted grey | `#374151` |
+| Subtle borders | Dark grey | `#4B5563` |
+
+### Status colours
+
+Status colours should be reserved for information that needs to attract attention.
+
+| Status | Colour | Hex |
+|---|---|---|
+| Normal / operational | Muted teal | `#67AFA7` |
+| Warning | Muted amber | `#D6A85F` |
+| Critical / fault | Muted red | `#D97777` |
+| Disabled / inactive | Grey | `#6B7280` |
+
+**Colour usage rules:**
+
+- Avoid bright green as a default text colour.
+- Ordinary telemetry readings should use neutral silver or cool grey.
+- Use status colours only when conveying a meaningful state.
+- Avoid excessive colour variation between pages.
+- Maintain sufficient contrast for readability.
+
+*Palette remains provisional until reviewed across the full interface.*
+
+---
+
+# 3. Typography
+
+Typography should be consistent and functional.
+
+| Element | Proposed styling |
+|---|---|
+| Page title | Clear, prominent, cool white |
+| Panel heading | Medium weight, approximately 0.9rem |
+| Parameter name | Medium weight, approximately 0.8rem |
+| Telemetry reading | Medium/semibold, approximately 0.7–1rem |
+| Secondary information | Approximately 0.7–0.8rem |
+| Supporting text | Cool grey |
+
+### Typography rules
+
+- Use consistent font sizing for equivalent components.
+- Use weight rather than excessive font size changes to establish hierarchy.
+- Centre telemetry readings where appropriate.
+- Avoid decorative fonts.
+- Keep numerical readings easy to distinguish.
+
+---
+
+# 4. Panels and Containers
+
+Panels provide the main structural layout of the interface.
+
+### Standard panel appearance
+
+- Background: `#1F2937`
+- Border: `1px solid #374151`
+- Border radius: approximately `8px`
+- Header background: `#111827`
+- Consistent internal padding.
+- Avoid unnecessary shadows.
+
+### Panel headings
+
+- Use cool white or muted grey.
+- Keep heading sizes consistent.
+- Separate headings from panel contents using a subtle border.
+
+---
+
+# 5. Telemetry Widgets
+
+Telemetry widgets are individual containers displaying selected vehicle parameters.
+
+### Proposed appearance
+
+- Individual dark tile.
+- Subtle grey border.
+- Slightly rounded corners.
+- Parameter name centred at the top.
+- Numerical reading centred underneath.
+- Parameter name slightly larger than the reading.
+- Neutral silver reading colour.
+
+### Widget behaviour
+
+- A widget is created when its parameter is selected.
+- A widget is removed when its parameter is deselected.
+- Widgets appear in selection order.
+- Maximum of 10 selected parameters.
+- Two-column arrangement, with five rows available.
+
+---
+
+# 6. Buttons and Controls
+
+Controls should have a consistent appearance and predictable behaviour.
+
+### General rules
+
+- Use dark backgrounds.
+- Use subtle borders.
+- Avoid bright colours for ordinary controls.
+- Use muted status colours only where appropriate.
+- Provide clear hover and focus states.
+- Maintain consistent sizing and spacing.
+
+### Parameter selection
+
+- Custom checkbox appearance.
+- Dark background.
+- White tick when selected.
+- Clear visual distinction between selected and unselected states.
+
+### Collapsible groups
+
+- Use a consistent arrow indicator.
+- Keep group headings visually distinct.
+- Maintain the same behaviour across all parameter groups.
+
+---
+
+# 7. Spacing and Layout
+
+Consistency is more important than introducing unnecessary layout complexity.
+
+Proposed spacing conventions:
+
+| Purpose | Spacing |
+|---|---|
+| Small gap | `0.25rem` |
+| Standard gap | `0.5rem` |
+| Panel internal spacing | `0.75rem` |
+| Large gap | `1rem` |
+| Page margin | `1rem` |
+
+### Layout rules
+
+- Keep related information grouped together.
+- Use consistent panel spacing.
+- Avoid unnecessary scrolling.
+- Keep important vehicle information visible.
+- Prioritise mobile usability.
+- Allow graph and telemetry areas to use available space.
+
+---
+
+# 8. Icons and Indicators
+
+- Use simple, recognisable icons.
+- Avoid decorative icons that provide no useful information.
+- Keep indicator shapes and sizes consistent.
+- Use colour to communicate status, not decoration.
+- Maintain consistent indicator positioning.
+
+---
+
+# 9. Design Change Log
+
+Record significant design decisions and changes here.
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 16/11/2026 | Initial design specification created. |
+| 0.1 | 16/11/2026 | Proposed transition towards a cool-grey colour scheme. |
+| 0.1 | 16/11/2026 | Proposed neutral silver telemetry readings instead of bright green. |
+| 0.1 | 16/11/2026 | Established standard telemetry widget layout. |
+
+### Future change record template
+
+**Date:**  
+**Version:**  
+**Component / Page:**  
+**Change made:**  
+**Reason:**  
+**Files affected:**  
+
+---
+
+# 10. Design Decisions Pending
+
+The following items need to be reviewed and agreed before the specification is considered established.
+
+- [ ] Finalise the primary background and panel colours.
+- [ ] Finalise primary and secondary text colours.
+- [ ] Agree on the telemetry reading colour.
+- [ ] Finalise status colours for normal, warning and critical conditions.
+- [ ] Agree on standard panel and widget dimensions.
+- [ ] Finalise typography and font hierarchy.
+- [ ] Review button, checkbox and indicator styling.
+- [ ] Review the complete interface for visual consistency.
+
+---
+
+# 11. Document Maintenance
+
+This document should be treated as the central visual design reference for ESP-Nexus.
+
+When a design change is agreed:
+
+1. Update the relevant specification.
+2. Record the change in the change log.
+3. Keep the CSS implementation consistent with the specification.
+4. Review other pages if the change affects shared components.
+
+Avoid making isolated styling changes that introduce inconsistencies elsewhere.
+
+**Document owner:** ESP-Nexus project  
+**Current design status:** Provisional – Cool-grey direction proposed

@@ -1,0 +1,231 @@
+# ESP-Nexus – Telemetry Integration Instructions
+
+**Purpose:** Standard procedure for adding new telemetry parameters to the ESP32 rover and ESP-Nexus web interface.
+
+**Scope:** ESP32 firmware, JSON telemetry packets, WebSocket server, JavaScript parameter mapping, HTML interface and Chart.js.
+
+---
+
+## 1. Understand the telemetry data flow
+
+Every telemetry parameter must follow this path:
+
+1. ESP32 generates or reads the value.
+2. ESP32 adds the value to a JSON telemetry packet.
+3. The server transmits the JSON packet over WebSocket.
+4. JavaScript receives the packet.
+5. `TELEMETRY_PARAMETER_MAP` connects the JSON field to the displayed parameter.
+6. The HTML parameter row displays the value.
+7. Selecting the parameter creates a live-data widget.
+8. The widget supplies data to the Chart.js graph.
+
+**Important:** The parameter name in HTML and the JavaScript map key must match exactly. The JSON field name must match the `field` entry in the map.
+
+---
+
+## 2. ESP32 – Create the telemetry value
+
+- [ ] Identify the source of the telemetry value.
+- [ ] Read the relevant sensor, system variable or calculation.
+- [ ] Confirm the data type (integer, float, boolean or string).
+- [ ] Decide the unit of measurement.
+- [ ] Check that the value is updated at an appropriate frequency.
+
+
+NOTE: use numeric values for measurements. This allows the web interface and graph to process them without converting strings back into numbers.
+
+---
+
+## 3. ESP32 – Add the value to JSON
+
+Identify which telemetry packet should carry the value.
+
+- [ ] Select the appropriate packet type (`hs_telemetry` or `ls_telemetry`).
+- [ ] Add the value to the JSON document.
+- [ ] Use a unique and consistent JSON field name.
+- [ ] Confirm that the value is numeric where appropriate.
+- [ ] Check that the packet is being transmitted.
+
+example add the bellow to the relivant json generator
+doc["ESP_runtime"] = runtime;
+
+**Naming convention:** Use clear JSON field names, preferably lowercase with underscores, unless an established project field name already exists.
+
+---
+
+## 4. WebSocket / Server – Verify transmission
+
+- [ ] Confirm the correct telemetry packet is being sent.
+- [ ] Confirm the WebSocket server forwards the complete JSON packet.
+- [ ] Confirm the packet type is preserved.
+- [ ] Confirm the browser receives the new field.
+- [ ] Check the browser console for JSON parsing or WebSocket errors.
+
+Example received packet:
+
+```json
+{
+    "type": "hs_telemetry",
+    "ESP_runtime": 12.345,
+    "acc_x": 0.12
+}
+```
+
+NOTE: Do not assume that adding a JSON field automatically makes it available in the browser. 
+Verify the complete transmission path.
+
+---
+
+## 5. JavaScript – Add the parameter mapping
+
+Open `data_display.js` and locate:
+
+```javascript
+const TELEMETRY_PARAMETER_MAP = {};
+```
+
+Add a new entry.
+
+- [ ] Use the exact parameter label from the HTML as the map key.
+- [ ] Set `field` to the exact JSON field name.
+- [ ] Set `unit` to the correct measurement unit.
+- [ ] Check spelling and capitalisation.
+
+Example:
+
+```javascript
+"<HTML NAME>": {
+    field: "<JSON STRING NAME>",
+    unit: "s"
+},
+```
+
+The map connects the human-readable parameter name to the JSON field.
+
+**Important:** The property must be called `field`, not `feild`.
+
+---
+
+## 6. HTML – Add the selectable parameter
+
+Open the Data Display HTML and locate the appropriate parameter group.
+
+Add a parameter row:
+
+```html
+<div class="parameter-row">
+    <label>
+        <input type="checkbox">
+        <span>ESP-32 runtime</span>
+    </label>
+    <span class="parameter-value">0.0 s</span>
+</div>
+```
+
+- [ ] Add the row to the correct parameter group.
+- [ ] Match the label exactly to the JavaScript map key.
+- [ ] Add an appropriate initial display value and unit.
+- [ ] Confirm the checkbox is inside the parameter row.
+- [ ] Check that all HTML elements are correctly closed.
+
+The checkbox is used by the existing parameter selection system to create and remove live-data widgets.
+
+---
+
+## 7. JavaScript – Verify live parameter updates
+
+The existing telemetry update functions should handle the new parameter through the shared map.
+
+Check:
+
+- [ ] `updateParamerterValues(telemetry)` finds the HTML parameter row.
+- [ ] The HTML label matches the map key.
+- [ ] The JSON field exists in the received telemetry packet.
+- [ ] The parameter value updates when a packet arrives.
+
+Then select the parameter:
+
+- [ ] A live-data widget is created.
+- [ ] The widget displays the current value.
+- [ ] Subsequent telemetry packets update the widget.
+- [ ] Unchecking the parameter removes its widget.
+
+Do not create a separate telemetry update function for each new parameter.
+
+---
+
+## 8. Chart.js – Verify graph integration
+
+The existing graph system uses the parameter name to identify its dataset.
+
+- [ ] Selecting the parameter creates a graph dataset.
+- [ ] Incoming telemetry adds a data point to the correct dataset.
+- [ ] Values are converted to numbers before plotting.
+- [ ] Clicking the live-data widget toggles graph visibility.
+- [ ] Removing the parameter also removes its graph dataset.
+
+The graph should use the same parameter name as the HTML and JavaScript mapping.
+
+---
+
+## 9. Final testing checklist
+
+### Firmware and JSON
+
+- [ ] ESP32 builds successfully.
+- [ ] Telemetry value is generated correctly.
+- [ ] Correct telemetry packet is used.
+- [ ] JSON field name is correct.
+- [ ] Value has the expected data type and unit.
+
+### Server and WebSocket
+
+- [ ] WebSocket connection is active.
+- [ ] Correct packet type is received.
+- [ ] New JSON field is present.
+- [ ] No parsing or transmission errors occur.
+
+### Web interface
+
+- [ ] Parameter appears in the correct group.
+- [ ] Checkbox selects and deselects correctly.
+- [ ] Parameter list value updates.
+- [ ] Live-data widget appears.
+- [ ] Live-data widget updates.
+- [ ] Graph dataset is created.
+- [ ] Graph plots incoming values.
+- [ ] Graph visibility toggles correctly.
+- [ ] Removing the parameter removes its widget and dataset.
+
+---
+
+## 10. Important development rules
+
+1. Use the existing telemetry infrastructure. Avoid creating duplicate WebSocket connections or separate update systems.
+2. Keep telemetry values numeric wherever possible.
+3. Keep measurement units consistent between firmware, JavaScript and the interface.
+4. Use the existing parameter map as the central connection between JSON fields and displayed parameters.
+5. Do not rename existing parameters or JSON fields without updating every dependent reference.
+6. Add one parameter at a time and test before moving on.
+7. Avoid changing unrelated working code when adding a new parameter.
+
+---
+
+## 11. New parameter record
+
+When adding a new telemetry value, record the following:
+
+| Item | Value |
+|---|---|
+| Parameter display name | |
+| HTML parameter group | |
+| JSON field name | |
+| Telemetry packet type | |
+| ESP32 source variable | |
+| Data type | |
+| Measurement unit | |
+| Expected update frequency | |
+| Tested successfully | |
+
+**Completion criteria:** A telemetry parameter is considered integrated only when its value travels 
+from the ESP32 firmware through JSON and WebSocket to the parameter list, live-data widget and graph.

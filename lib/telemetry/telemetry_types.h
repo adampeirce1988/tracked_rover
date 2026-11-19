@@ -9,9 +9,13 @@ struct low_speed_telemetry_data_t {
     float battery_voltage = 0.00f; 
     int8_t wifi_signal = 0; 
     const char* wifi_mode = "---";  
+    
 };
 
 struct high_speed_telemetry_data_t {
+
+    //ESP32 
+    float run_time = 0.0; 
 
     // accelerometer 
     uint16_t acc_x = 0; 

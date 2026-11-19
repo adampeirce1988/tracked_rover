@@ -46,6 +46,7 @@ void low_speed_telemetry_fetch_data (){
 // fetch telemetry data at 10Hz (100ms)
 void high_speed_telemetry_fetch_data(){
     // sensor telemtry gos here. 
+    hs_telemetry_data.run_time = (millis() / 10) / 100.0f;             // conver to seconds and round to 2 decimal palces  
     hs_telemetry_data.acc_x = random(5, 50);
     hs_telemetry_data.acc_y = random(5, 50);
     hs_telemetry_data.acc_z = random(5, 50);

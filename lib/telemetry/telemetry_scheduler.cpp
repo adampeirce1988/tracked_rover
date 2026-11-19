@@ -7,8 +7,8 @@
 #include "web_socket_internal.h"
 
 // configure frequancy of timers
-constexpr uint16_t HIGH_SPEED_INTERVAL_MS = 100; 
-constexpr uint16_t LOW_SPEED_INTERVAL_MS = 250; 
+constexpr uint16_t HIGH_SPEED_INTERVAL_MS = 50;  //default  value 100ms
+constexpr uint16_t LOW_SPEED_INTERVAL_MS = 100;  //deafault value 250ms
 
 // variables for storing the last update time 
 uint32_t high_speed_timer = 0;
