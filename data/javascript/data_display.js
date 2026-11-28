@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function() {
     initialiseTelemetryChart();
 
     // subscribe to incomming telemetry data
-    subscribeTelemetry(updateLiveTelemerty);
+    subscribeTelemetry(updateLiveTelemetry);
 });
 
 
@@ -116,7 +116,7 @@ function initialiseParameterSelection()
             if (selectedCount > MAX_SELECTED_PARAMETERS)
             {
                 checkbox.checked = false;
-                console.warn("Maximum of ${MAX_SELECTE_PARANETERS} parameters selected.");
+                console.warn(`Maximum of ${MAX_SELECTE_PARANETERS} parameters selected.`);
             }
 
             //update live data widget & parameter coumt 
@@ -194,9 +194,8 @@ function updateParameterCount(){
     const row = checkbox.closest(".parameter-row"); 
 
     if(!row){
-        console.log("somthing to go here");
         return;
-    }
+    } s
 
     // Identify the selected parameters 
     const parameterName = row.querySelector("label span")?.textContent.trim();
@@ -276,7 +275,7 @@ function updateParameterCount(){
  * Telemetry Update Handler
  *=============================================================================*/
 
-function updateLiveTelemerty(telemetry){ 
+function updateLiveTelemetry(telemetry){ 
 
     // Update the parameter selection list
     updateParameterValues(telemetry);
@@ -311,7 +310,7 @@ function updateLiveWidgetValues(telemetry){
         // Retrieve the latest telemetry value
         const newValue = telemetry[parameterConfig.field];
 
-        if(newValue === undefined){
+        if(newValue === undefined || newValue === null){
             return;
         }
 
@@ -345,7 +344,7 @@ function updateParameterValues(telemetry){
         
         const newValue = telemetry[parameterConfig.field];
 
-        if(newValue === undefined){
+        if(newValue === undefined || newValue === null){
             // Ignore packets that do not contain this parameter
             return; 
         }
@@ -371,13 +370,13 @@ function updateLiveChartData(telemetery){
         const parameterName = widget.dataset.parameter; 
         const parameterConfig = TELEMETRY_PARAMETER_MAP[parameterName]; 
 
-        if(!parameterConfig || !parameterConfig.graphable){
+        if(!parameterConfig || (!parameterConfig.graphable && !parameterConfig.graphField)){
             // Ignore all paratmers that are not graphable or dont match a name
             return; 
         }
 
         // Use a graph-specific field when one is defined
-        const graphField = parameterConfig.grapgFeild || parameterConfig.field
+        const graphField = parameterConfig.graphField || parameterConfig.field;
 
         // Retreive the latest graph value
         const newValue = telemetery[graphField]; 
@@ -401,8 +400,8 @@ function updateLiveChartData(telemetery){
 
 
 /*=============================================================================*
- * Live Chart 
- *=============================================================================*/
+* Live Chart 
+**=============================================================================*/
 
 function initialiseTelemetryChart(){
 
@@ -477,7 +476,6 @@ function initialiseTelemetryChart(){
 
     });
 }
-
 
 function addTelemetryChartDataset(parameterName){
 
@@ -584,8 +582,8 @@ function toggleTelemetryChartDataset(parameterName){
 }
 
 /*===========================
- * Live Chart Data Managment 
- ==========================*/
+* Live Chart Data Managment 
+==========================*/
 
 function getTelemetryElapsedTime(){
 
@@ -638,8 +636,8 @@ function addTelemetryChartDataPoint(parameterName, value){
 
 
 /*=============================================================================*
- * Telemetry Formating
- *=============================================================================*/
+* Telemetry Formating
+*=============================================================================*/
 
 function formatTelemetryValue(value, parameterConfig){
 
