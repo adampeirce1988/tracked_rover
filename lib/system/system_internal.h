@@ -56,7 +56,7 @@ extern VEHICLE_STATE return_state;
 
 //STATE_CHANGE_RETURN_CODE request_vehicle_state_change(VEHICLE_STATE requested);
 
-const char* vehicle_state_to_string(VEHICLE_STATE state);
+const char* convert_active_state_as_string(VEHICLE_STATE state);
 
 /*=============================================================================*
  * System Srvice Internal Declerations

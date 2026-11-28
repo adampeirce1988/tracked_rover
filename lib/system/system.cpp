@@ -38,17 +38,23 @@ VEHICLE_STATE get_active_vehicle_state(){
     return active_vehicle_state;
 }
 
-const char* get_active_state_as_string(){
+const char* get_active_vehicle_state_string(){
 
-    return vehicle_state_to_string(get_active_vehicle_state());
+    return convert_active_state_as_string(get_active_vehicle_state());
     
+}
+
+const uint8_t get_active_vehicle_state_uint8_t(){
+
+    return static_cast<uint8_t>(get_active_vehicle_state()); 
+
 }
 
 /*=============================================================================*
  * Utility Functions
 *=============================================================================*/
 
-const char* vehicle_state_to_string(VEHICLE_STATE state)
+const char* convert_active_state_as_string(VEHICLE_STATE state)
 {
     switch (state)
     {

@@ -6,10 +6,11 @@
 
 struct low_speed_telemetry_data_t {
     const char* vehicle_state = "UNKNOWN";
+    uint8_t vehicle_state_id = 0; 
     float battery_voltage = 0.00f; 
     int8_t wifi_signal = 0; 
     const char* wifi_mode = "---";  
-    
+    uint8_t wifi_mode_id = 0;
 };
 
 struct high_speed_telemetry_data_t {

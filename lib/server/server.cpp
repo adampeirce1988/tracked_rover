@@ -472,7 +472,7 @@ static void register_status_route(){
 
     server.on("/status", HTTP_GET, [](){
 
-        const char* current_vehicle_state = get_active_state_as_string(); 
+        const char* current_vehicle_state = get_active_vehicle_state_string(); 
         
         String response = "{\"vehicle_state\":\""; response += current_vehicle_state; response += "\"}";
 

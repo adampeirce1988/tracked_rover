@@ -13,11 +13,14 @@ VEHICLE_STATE_RETURN_CODE run_vehicle_state();
 // Run core functions regardless of vehicle state.
 void run_core_functions();
 
-// Return the current active vehicle state.
+// Return the current active vehicle state as a struct.
 VEHICLE_STATE get_active_vehicle_state();
 
 // public API to get the vehicle state as a string
-const char* get_active_state_as_string();
+const char* get_active_vehicle_state_string();
+
+// public API to get the vehicle state as uint8_t
+const uint8_t get_active_vehicle_state_uint8_t(); 
 
 // request a vehicle state change
 STATE_CHANGE_RETURN_CODE request_vehicle_state_change(VEHICLE_STATE requested);

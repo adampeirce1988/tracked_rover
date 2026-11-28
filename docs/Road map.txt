@@ -1,0 +1,15 @@
+ROAD MAP 
+
+    1.01 complete Sensor Data interface
+    1.02 intergrate all avalible ESP-32 data into telemetry 
+    1.03 refactor all data dispaly code
+
+    2.01 Wire frame the diagnostice page
+    2.02 wire frame the controeler
+
+    3.01 Create the diagnostic page HTML 
+    3.02 Create the diagnostic page CSS
+    3.03 Impliment the JS code and intergrate with the c++ 
+    3.04 Intergrate any aditional tests in web socket self test. 
+    3.05 Hardware intergration and testing 
+    3.06 refactotr all diagniostic code

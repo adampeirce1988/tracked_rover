@@ -11,8 +11,10 @@ String generate_ls_telemetry_json_string(const low_speed_telemetry_data_t& data)
 
     doc["type"] = "ls_telemetry";
     doc["vehicle_status"] = data.vehicle_state; 
+    doc["vehicle_status_id"] = data.vehicle_state_id; 
     doc["battery_voltage"] = data.battery_voltage; 
     doc["wifi_mode"] = data.wifi_mode;
+    doc["wifi_mode_id"] = data.wifi_mode_id;
     doc["wifi_signal"] = data.wifi_signal;
     String json_output; 
 

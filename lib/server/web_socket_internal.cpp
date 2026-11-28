@@ -209,7 +209,7 @@ static esp_err_t websocket_handler(httpd_req_t *request){
     //===========================*
     
     // Read the current vehicle state from the system FSM.
-    const char* vehicle_state = get_active_state_as_string();
+    const char* vehicle_state = get_active_vehicle_state_string();
 
     // Format the vehicle status as a JSON message.
     char reply[96] = {};

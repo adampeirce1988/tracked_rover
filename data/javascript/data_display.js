@@ -33,22 +33,46 @@ const TELEMETRY_PARAMETER_MAP = {
     
     "ESP-32 runtime": {
         field: "ESP_runtime",
-        unit: "s"
+        unit: "s",
+        graphable: true
     },
     "Vehicle state":{
         field: "vehicle_status",
-        unit:"" 
+        graphField: "vehicle_status_id",
+        unit:"", 
+        graphable: false
+    },
+    "Vehicle state id":{
+        field: "vehicle_status_id",
+        unit: "",
+        graphable: true
     },
     "Wi-Fi mode": {
         field: "wifi_mode",
-        unit: ""
+        graphField: "wifi_mode_id",
+        unit: "",
+        graphable: false
+    },
+    "Wi-Fi mode id":{
+        field: "wifi_mode_id",
+        unit: "", 
+        graphable: true 
     },
     "Wi-Fi signal": {
         field: "wifi_signal",
-        unit: "dBm"
-    }
+        unit: "dBm",
+        graphable: true 
+    },
+
 };
 
+
+/*=============================================================================*
+* Page Initialisation
+*=============================================================================*/
+
+// Initialise the Sensor Data page once the DOM is ready.
+// Set up the interface, chart and telemetry subscription.
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -67,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function() {
     initialiseTelemetryChart();
 
     // subscribe to incomming telemetry data
-    subscribeTelemetry(updateLiveTelemertyWidgets);
+    subscribeTelemetry(updateLiveTelemerty);
 });
 
 
@@ -77,30 +101,32 @@ document.addEventListener("DOMContentLoaded", function() {
 
 function initialiseParameterSelection()
 {
-    const checkboxes = document.querySelectorAll(
-        ".parameter-row input[type='checkbox']"
-    );
+    // Find all parameter selection check boxes
+    const checkboxes = document.querySelectorAll(".parameter-row input[type='checkbox']");
 
     checkboxes.forEach(function(checkbox){
 
+        // Attach change listener to each checkbox
         checkbox.addEventListener("change", function(){
 
+            // count the currently selected parameters
             const selectedCount = document.querySelectorAll(".parameter-row input[type='checkbox']:checked").length;
 
+            // enforce a maximum selection limit 
             if (selectedCount > MAX_SELECTED_PARAMETERS)
             {
                 checkbox.checked = false;
                 console.warn("Maximum of ${MAX_SELECTE_PARANETERS} parameters selected.");
             }
 
-            //update live data widget
+            //update live data widget & parameter coumt 
             addAndRemoveLiveDataWidget(checkbox);
-
-            // update Parameter Count 
             updateParameterCount();
+        
         });
     });
 
+    // set the inital parameter count
     updateParameterCount();
 }
 
@@ -111,10 +137,13 @@ function initialiseParameterSelection()
 
 function updateParameterCount(){
 
+    // count the selected parameters 
     const selectedCount = document.querySelectorAll( ".parameter-row input[type='checkbox']:checked").length;
 
+    // find the parameter count display 
     const countDisplay = document.querySelector(".parameter-count");
 
+    // update the display if it exsists 
     if(countDisplay){
         countDisplay.textContent = `${selectedCount} / ${MAX_SELECTED_PARAMETERS} selected`;
     }
@@ -127,35 +156,41 @@ function updateParameterCount(){
 
  function initaliseParameterFolding(){
 
+    // Find all parameter group toggle buttons
     const toggleButtons = document.querySelectorAll(".group-toggle");
 
+    // Attach click listeners to each button
     toggleButtons.forEach(function(button){
 
+        
         button.addEventListener("click", function(){
 
+            // find the assciated parameter group 
             const group = button.closest(".parameter-group");
             
             if(!group){
                 return; 
             }
 
+            // Toggle the collapsed state
             const collapsed = group.classList.toggle("collapsed");
 
+            // update the button indicator and accessibility state
             button.textContent = collapsed ? "▶" : "▼";
             button.setAttribute("aria-expanded", String(!collapsed));
         });
     });
- }
+}
 
 
 
- /*=============================================================================*
- * Live Data Widgets
- *=============================================================================*/
-
+/*=============================================================================*
+* Add And Remove Live Data Widgets
+*=============================================================================*/
 
  function addAndRemoveLiveDataWidget(checkbox){
 
+    // find the associated parameters
     const row = checkbox.closest(".parameter-row"); 
 
     if(!row){
@@ -163,6 +198,7 @@ function updateParameterCount(){
         return;
     }
 
+    // Identify the selected parameters 
     const parameterName = row.querySelector("label span")?.textContent.trim();
     const parameterValue = row.querySelector(".parameter-value")?.textContent.trim(); 
 
@@ -235,15 +271,26 @@ function updateParameterCount(){
 
 }
 
-function updateLiveTelemertyWidgets(telemetry){ 
 
-    updateParamerterValues(telemetry);
-    updateLiveWidgetValues(telemetry); 
-    updateLiveChartData(telemetry);  // impliment next 
-    
+/*=============================================================================*
+ * Telemetry Update Handler
+ *=============================================================================*/
+
+function updateLiveTelemerty(telemetry){ 
+
+    // Update the parameter selection list
+    updateParameterValues(telemetry);
+
+    // Update the selected live-data widgets
+    updateLiveWidgetValues(telemetry);
+
+    // Update the telemetry graph
+    updateLiveChartData(telemetry);
 }
 
-
+/*=============================================================================*
+ * Telemetry Update Helpers
+ *=============================================================================*/
 
 function updateLiveWidgetValues(telemetry){
 
@@ -268,9 +315,6 @@ function updateLiveWidgetValues(telemetry){
             return;
         }
 
-        // Add telemetery sample to the graph
-        addTelemetryChartDataPoint(parameterName, newValue);
-
         // Update the widget value
         const valueDisplay = widget.querySelector(".live-data-widget-value");
 
@@ -281,8 +325,8 @@ function updateLiveWidgetValues(telemetry){
     });
 }
 
+function updateParameterValues(telemetry){
 
-function updateParamerterValues(telemetry){
 
     // find all parameter rows
     const rows = document.querySelectorAll(".parameter-row"); 
@@ -317,8 +361,41 @@ function updateParamerterValues(telemetry){
     
 }
 
-function updateLiveChartData(){
+function updateLiveChartData(telemetery){
 
+    // Find all of the selected live data widgets
+    const widgets = document.querySelectorAll(".live-data-widget"); 
+
+    widgets.forEach(function(widget){
+        // Identify the parameter name
+        const parameterName = widget.dataset.parameter; 
+        const parameterConfig = TELEMETRY_PARAMETER_MAP[parameterName]; 
+
+        if(!parameterConfig || !parameterConfig.graphable){
+            // Ignore all paratmers that are not graphable or dont match a name
+            return; 
+        }
+
+        // Use a graph-specific field when one is defined
+        const graphField = parameterConfig.grapgFeild || parameterConfig.field
+
+        // Retreive the latest graph value
+        const newValue = telemetery[graphField]; 
+
+        if(newValue === undefined || newValue === null || newValue === ""){
+            return; 
+        }
+
+        // Convert the number to a value 
+        const numericalValue = Number(newValue);
+
+        if(!Number.isFinite(numericalValue)){
+            return; 
+        }
+
+        // Add the sample to the graph
+        addTelemetryChartDataPoint(parameterName, numericalValue); 
+    });
 
 }
 
@@ -506,6 +583,10 @@ function toggleTelemetryChartDataset(parameterName){
 
 }
 
+/*===========================
+ * Live Chart Data Managment 
+ ==========================*/
+
 function getTelemetryElapsedTime(){
 
     if(telemetryChartStartTime === null){
@@ -554,6 +635,11 @@ function addTelemetryChartDataPoint(parameterName, value){
 
     telemetryChart.update("none"); 
 }
+
+
+/*=============================================================================*
+ * Telemetry Formating
+ *=============================================================================*/
 
 function formatTelemetryValue(value, parameterConfig){
 

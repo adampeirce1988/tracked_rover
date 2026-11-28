@@ -58,7 +58,7 @@ void run_core_functions(){
 
   if(active_vehicle_state != last_vehicle_state){
     
-    DEBUG_PRINT_MSG_VAL(DEBUG_FILE, DEBUG_INFO, "MAIN", "vehicle state changed: ", vehicle_state_to_string(active_vehicle_state));
+    DEBUG_PRINT_MSG_VAL(DEBUG_FILE, DEBUG_INFO, "MAIN", "vehicle state changed: ", get_active_vehicle_state_string());
     last_vehicle_state = active_vehicle_state; 
   }
 

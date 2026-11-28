@@ -22,7 +22,7 @@
 *=============================================================================*/
 
 constexpr uint8_t max_connection_attemps = 10;   // max connection atempts 
-
+WIFI_STATUS wifi_status = WIFI_STATUS::FAILED;
 
 
 /*-------------------------------------------------------------------------*  
@@ -30,7 +30,7 @@ constexpr uint8_t max_connection_attemps = 10;   // max connection atempts
 *-------------------------------------------------------------------------*/
 WIFI_STATUS wifi_init(){
 
-    WIFI_STATUS wifi_status     = WIFI_STATUS::FAILED; 
+    wifi_status = WIFI_STATUS::FAILED; 
     uint8_t connection_attemps  = 0;
     bool AP_mode_status         = false; 
 
@@ -102,6 +102,8 @@ int8_t wifi_signal_strength(){
 /*-------------------------------------------------------------------------*  
   * Wifi Connection Cype
 *-------------------------------------------------------------------------*/
+
+// return the current mode as a string
 const char* wifi_current_mode(){
 
    wifi_mode_t current_wifi_mode = WiFi.getMode(); 
@@ -117,3 +119,9 @@ const char* wifi_current_mode(){
    }
 
 }
+
+// return the current mode as a uint8_t
+const uint8_t wifi_current_mode_id(){
+    return static_cast<uint8_t>(wifi_status);
+}
+
