@@ -36,7 +36,9 @@ static void register_diagnostics_js_route();
 static void register_main_menu_route();
 
 // css specefic files
+static void register_controler_css_route();
 static void register_data_display_css_route();
+static void register_diagnostics_css_route();
 
 // js specific files
 static void register_websocket_js_route();
@@ -77,8 +79,10 @@ void server_init(){
 
     // static files
     register_css_route();
+    register_controler_css_route();
     register_data_display_css_route();
-
+    register_diagnostics_css_route();
+    
     register_js_route();
     register_setting_js_route();
     register_controler_js_route();
@@ -270,7 +274,20 @@ static void register_css_route(){
 
         file.close();
     });
+}
 
+static void register_controler_css_route(){
+    server.on("/css/controler.css", HTTP_GET, [](){
+        File file = LittleFS.open("/css/controler.css", "r"); 
+
+        if(!file){
+            server.send(500, "text/plain", "failed to open controler.css"); 
+        }
+
+        server.streamFile(file, "text/css"); 
+
+        file.close();
+    });
 }
 
 static void register_data_display_css_route(){
@@ -287,6 +304,22 @@ static void register_data_display_css_route(){
         
         file.close();
     });
+}
+
+static void register_diagnostics_css_route(){
+
+    server.on("/css/diagnostics.css", HTTP_GET, [](){
+        File file = LittleFS.open("/css/diagnostics.css", "r"); 
+
+        if(!file){
+            server.send(500, "text/plain", "failed to open diagnostics.css"); 
+            return; 
+        }
+
+        server.streamFile(file, "text/css"); 
+
+        file.close();
+    }); 
 }
 
 //--------------------------*

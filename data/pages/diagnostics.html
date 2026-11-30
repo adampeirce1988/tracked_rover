@@ -9,17 +9,79 @@
     <title>ESP-Nexus</title>
 
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/diagnostics.css">
 
 </head>
 
 <body>
 
+    <!-- Menu -->
     <div id="main-menu-container"></div>
     <div id="vehicle-status-container"></div>
     
     <span class="page-name" hidden>Diagnostics</span>
 
-    <P>Diagnostis nder construction!</P>
+    <!--Main Content -->
+    <main  class="container diagnostics-page"> 
+
+        <!-- Diagnostic workspace -->
+        <section class="diagnostics-controls">
+
+            <!-- avaliable Tests -->
+            <div class="diagnostics-test-list" id="diagnostics-test-list">
+                <!-- Empty container to be deynamicly alocateed later (REMOVE UL LIST) -->
+                <ul>
+                    <li>Transport Layer Test</li>
+                    <li>Communications Test</li>
+                    <li>System Health Test</li>
+                    <li>Protocol Layer Test</li>
+                    <li>Memory Integrity Test</li>
+                    <li>Watchdog Timer Test</li>
+                </ul>
+            </div>
+
+            <!-- Test Control -->
+            <div class="diagnostic-test-controls">
+                
+                <div class="diagnostic-buttons">
+                    <button id="diagnostic-start" type="button">Start</button> 
+                    <button id="diagnostic-abort" type="button" disabled>Abort</button>
+                </div>
+
+                <div class="diagnostic-progress">
+                    <progress id="diagnostic-progress-bar" value="0" max="100"></progress>
+                    <span id="diagnostic-progress-text">0%</span>
+                </div>
+
+                <div id="diagnostic-test-result"> 
+                    <div id="diagnostics-result-status">PASS</div> <!-- Remove and populate with JS later -->
+                </div>
+
+            </div>    
+        </section>
+
+        <!-- Termial -->
+        <section class="diagnostics-console">
+
+            <div class="diagnostics-console-header">
+
+                <h2>Terminal</h2>
+                <button id="diagnostics-clear-console" type="button">Clear Console</button>
+            
+            </div>
+
+            <div class="diagnostics-console-body">
+                
+                <h1 class="console-text">Diagnostic console coming soon...</h1> <!-- Remove and populate with JS later -->
+                <pre id="diagnostic-console-output"></pre>
+
+
+            </div>
+
+        </section>
+
+    </main>
+    
 
     <script src="/scripts.js"></script>
     <script src="/javascript/websocket.js"></script>

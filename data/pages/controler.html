@@ -9,6 +9,7 @@
     <title>ESP-Nexus</title>
 
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/controler.css"> 
 
 </head>
 
@@ -20,20 +21,58 @@
     <div id="main-menu-container"></div>
     <div id="vehicle-status-container"></div>
     
-    <span class="page-name" hidden>Controler</span>
-
-    <P>Controler under construction!</P>
-
+    <span class="page-name" hidden>Controller</span>
 
     <!--=========================================================================*
      * Main Content
      *=========================================================================-->
 
-    <main class="container">
+   
 
-        <p class="subtitle">
-            Under Construction
-        </p>
+    <main class="container controller-page">
+
+        <!-- Main Controller Layout -->
+        <section class="controller-layout">
+
+            <!-- Left Joystick -->
+            <div class="joystick-container">
+                <div class="joystick" id="left-joystick">
+                    <!-- Left-hand joystick -->
+                </div>
+            </div>
+
+            <!-- Central Controls -->
+            <div class="controller-centre">
+
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <div class="selector-label">Operating Mode</div>
+
+                    <div class="selector-options">
+                        <button type="button" data-position="0">0</button>
+                        <button type="button" data-position="1">1</button>
+                        <button type="button" data-position="2">2</button>
+                    </div>
+                </div>
+
+                <!-- Controller Buttons -->
+                <div class="controller-buttons">
+                    <button id="controller-button-1" type="button" class="active">B1</button>
+                    <button id="controller-button-2" type="button">B2</button>
+                    <button id="controller-button-3" type="button">B3</button>
+                    <button id="controller-button-4" type="button">B4</button>
+                </div>
+
+            </div>
+
+            <!-- Right Joystick -->
+            <div class="joystick-container">
+                <div class="joystick" id="right-joystick">
+                    <!-- Right-hand joystick -->
+                </div>
+            </div>
+
+        </section> 
 
     </main>
 

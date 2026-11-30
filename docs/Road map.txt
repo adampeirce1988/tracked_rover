@@ -1,15 +1,41 @@
 ROAD MAP 
 
-    1.01 complete Sensor Data interface
-    1.02 intergrate all avalible ESP-32 data into telemetry 
-    1.03 refactor all data dispaly code
+    1.01 complete Sensor Data interface..........................................✅ 28/11
+    1.02 intergrate all avalible ESP-32 data into telemetry......................✅ 28/11
+    1.03 refactor all data dispaly code..........................................✅ 28/11
 
-    2.01 Wire frame the diagnostice page
-    2.02 wire frame the controeler
+    2.01 Wire frame the diagnostice page.........................................✅ 29/11
+    2.02 Wire frame the controeler...............................................✅ 29/11
+    2.03 Create basic CSS for diagnostic & add a Server.on route.................✅ 30/11
+    2.04 Create basic CSS For controlwe & add a Sever.on route ..................✅ 30/11
 
-    3.01 Create the diagnostic page HTML 
-    3.02 Create the diagnostic page CSS
-    3.03 Impliment the JS code and intergrate with the c++ 
-    3.04 Intergrate any aditional tests in web socket self test. 
-    3.05 Hardware intergration and testing 
-    3.06 refactotr all diagniostic code
+    3.01 Add ESP.cpp & esp.h.....................................................✅ 30/11
+    3.02 create the API frame works for the module...............................✅ 30/11
+    3.03 Add max loop timer 
+    3.04 Add average loop timer (50 samples)
+    3.05 Add free heep 
+    3.06 Add min free heap
+    3.07 Add max alloc heap
+    3.08 Add CPU feequancy 
+    3.09 Add CPU tempreture
+    3.10 Add connecte Clients (check current implimentation in server.h)
+
+    4.01 connect the ESP & arduio mega via the serial connectoion 
+    4.02 Impliment the transport code on the arduino 
+    4.03 impliments a hardc wired E-stop input on the aduoino
+    4.04 implimnet a pull up restoer so if the ESP browns out the mega enters safe mode
+    4.06 inpliment a recovery function on the Arduino Mega
+    4.07 carry out hardware test intergration 
+
+    5.01 Impliment a controler.js file
+    5.02 Impliment all controler values and store on the serve 
+    5.03 Create a websocket path to return the data to the ESP. 
+    5.04 create controler.cpp & controler.h 
+    5.05 Ensure controler module is built around later expansion (external controls)
+
+    6.01 Impliment the Diagnostics.js code and intergrate with the c++ 
+    6.02 Intergrate any aditional tests in web socket self test
+    6.03 Hardware intergration and testing 
+    6.04 refactotr all diagniostic code
+
+    7.01 generate PDF documents and attach tothe project
