@@ -36,6 +36,21 @@ const TELEMETRY_PARAMETER_MAP = {
         unit: "s",
         graphable: true
     },
+        "ESP-32 minimum loop time": {
+        field: "ESP_min_loop",
+        unit: "us",
+        graphable: true
+    },
+        "ESP-32 maximum loop time": {
+        field: "ESP_max_loop",
+        unit: "us",
+        graphable: true
+    },
+    "ESP-32 average loop time": {
+        field: "ESP_avg_loop",
+        unit: "us",
+        graphable: true
+    },
     "Vehicle state":{
         field: "vehicle_status",
         graphField: "vehicle_status_id",

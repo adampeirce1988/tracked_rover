@@ -31,6 +31,9 @@ String generate_hs_telemetry_json_string(const high_speed_telemetry_data_t& data
     doc["type"] = "hs_telemetry";   
 
     doc["ESP_runtime"] = data.run_time; 
+    doc["ESP_min_loop"] = data.esp_min_loop_time;
+    doc["ESP_max_loop"] = data.esp_max_loop_time; 
+    doc["ESP_avg_loop"] = data.esp_avg_loop_time;
 
     doc["acc_x"] = "0.12";          // (m/s2) 
     doc["acc_y"] = "-0.48";         // (m/s2) 

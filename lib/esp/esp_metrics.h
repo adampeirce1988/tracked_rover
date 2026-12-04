@@ -1,6 +1,6 @@
 
-#ifndef ESP_H
-#define ESP_H
+#ifndef ESP_METRICS_H
+#define ESP_METRICS_H
 
 #include <stdint.h>
 
@@ -9,7 +9,7 @@
 // Loop performance
 // ========================================
 
-void save_loop_time();
+void record_loop_time();
 
 uint32_t average_loop_time();
 uint32_t fastest_loop_time();

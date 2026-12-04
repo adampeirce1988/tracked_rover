@@ -43,9 +43,9 @@ bool TEST_call_diag_once = true;
 
 VEHICLE_STATE_RETURN_CODE run_vehicle_state(){
 
-  // This line runs all the core functions that need to run in all states 
-  run_core_functions(); 
+
   
+  run_core_functions(); // run the core function in all states 
 
   switch(active_vehicle_state){
 

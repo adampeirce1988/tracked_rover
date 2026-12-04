@@ -17,6 +17,9 @@ struct high_speed_telemetry_data_t {
 
     //ESP32 
     float run_time = 0.0; 
+    uint32_t esp_min_loop_time = 0; 
+    uint32_t esp_max_loop_time = 0; 
+    uint32_t esp_avg_loop_time = 0; 
 
     // accelerometer 
     uint16_t acc_x = 0; 

@@ -18,6 +18,12 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 
 
 [FIXED]:
+- added esp runtime metric for loop time 
+- added esp runtime metric for min loop time 
+- added esp runtime metric for max loop time 
+- added esp runtime metric for avg loop time 
+- added a 5s delay before an loop monitoring is started to allow for setup. 
+
 
 
 [TODO]: 
@@ -35,6 +41,7 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 - move partition dump to a diagnostic test. 
 - Review diagnostics return_state handling and allowed transitions.
 - run hardware testing on all test cases via web app.
+
 
 
 [BUILD TREE]:

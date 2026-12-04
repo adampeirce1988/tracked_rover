@@ -8,11 +8,10 @@
 #include "protocol.h" 
 #include "simulation.h"
 #include "telemetry.h"
+#include "esp_metrics.h"
 
 #include "debug.h"
 
-// test
-#include "test.h"
 
 
 /*=============================================================================*
@@ -31,7 +30,6 @@ TX_RETURN_CODES tx_transport_status         = TX_RETURN_CODES::UNINITIALIZED;
 PROTOCOL_RX_RETURN_CODE rx_protocol_status  = PROTOCOL_RX_RETURN_CODE::PROTO_IDLE;
 
 
-
 /*=============================================================================*
   * Core System Functions
 *=============================================================================*/
@@ -39,7 +37,8 @@ PROTOCOL_RX_RETURN_CODE rx_protocol_status  = PROTOCOL_RX_RETURN_CODE::PROTO_IDL
 /*
  * Run all core system functions.
  *
- * This function is called continuously from the main application loop.
+ * This function is called continuously from the main application loop once 
+ * the FSM exits BOOTING.
  * It is responsible for maintaining the execution order of the core
  * system modules.
  *
@@ -103,5 +102,12 @@ void run_core_functions(){
   *-------------------------------------------------------------------------*/
  
   run_telemetry_scheduler();
+
+  /*-------------------------------------------------------------------------*
+    loop health and metrics 
+  *-------------------------------------------------------------------------*/
+
+  record_loop_time();
+
 
 }

@@ -7,6 +7,7 @@
 #include "system.h"
 #include "network.h"
 #include "test.h"
+#include "esp_metrics.h"
 
 // store telemetry data
 static high_speed_telemetry_data_t hs_telemetry_data; 
@@ -47,8 +48,13 @@ void low_speed_telemetry_fetch_data (){
 
 // fetch telemetry data at 10Hz (100ms)
 void high_speed_telemetry_fetch_data(){
-    // sensor telemtry gos here. 
-    hs_telemetry_data.run_time = (millis() / 10) / 100.0f;             // conver to seconds and round to 2 decimal palces  
+    
+    // ESP telemetry 
+    hs_telemetry_data.run_time = (millis() / 10) / 100.0f;           
+    hs_telemetry_data.esp_min_loop_time = fastest_loop_time();
+    hs_telemetry_data.esp_max_loop_time = longest_loop_time(); 
+    hs_telemetry_data.esp_avg_loop_time = average_loop_time(); 
+    // Sensor telemetry 
     hs_telemetry_data.acc_x = random(5, 50);
     hs_telemetry_data.acc_y = random(5, 50);
     hs_telemetry_data.acc_z = random(5, 50);
