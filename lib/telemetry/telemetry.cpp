@@ -16,6 +16,9 @@ static low_speed_telemetry_data_t ls_telemetry_data;
 
 void telemetry_init(){ 
 
+    // one time called values
+    ls_telemetry_data.cpu_frequancy = esp_cpu_frequency();
+
     // Initialise telemetry values
     ls_telemetry_data.vehicle_state = "BOOTING";
     ls_telemetry_data.battery_voltage = 0.0f;
@@ -44,6 +47,13 @@ void low_speed_telemetry_fetch_data (){
     ls_telemetry_data.wifi_mode = wifi_current_mode();                             // Get the current wifi connection type 
     ls_telemetry_data.wifi_mode_id = wifi_current_mode_id();                       // Get the current numerical wifi mode
     ls_telemetry_data.wifi_signal = wifi_signal_strength();                        // Get wifi signal strength            
+
+
+    ls_telemetry_data.cpu_tempreture = esp_cpu_temperature(); 
+    ls_telemetry_data.free_heep = esp_free_heap(); 
+    ls_telemetry_data.min_free_heep = esp_min_free_heap(); 
+    ls_telemetry_data.largest_free_meme_chunk = esp_largest_free_mem_block(); 
+    ls_telemetry_data.memory_fragmentation = esp_fragmentation(); 
 }
 
 // fetch telemetry data at 10Hz (100ms)
@@ -54,6 +64,7 @@ void high_speed_telemetry_fetch_data(){
     hs_telemetry_data.esp_min_loop_time = fastest_loop_time();
     hs_telemetry_data.esp_max_loop_time = longest_loop_time(); 
     hs_telemetry_data.esp_avg_loop_time = average_loop_time(); 
+    
     // Sensor telemetry 
     hs_telemetry_data.acc_x = random(5, 50);
     hs_telemetry_data.acc_y = random(5, 50);

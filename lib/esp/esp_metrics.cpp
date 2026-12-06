@@ -3,6 +3,7 @@
 #include <stdint.h> 
 #include <Arduino.h>
 
+
 // ================================================================
 // Configuration
 // ================================================================
@@ -39,7 +40,7 @@ uint8_t loop_count = 0;
 
 
 // ================================================================
-// Variables 
+// Main controler 
 // ================================================================
 
 void record_loop_time(){
@@ -114,6 +115,7 @@ void record_loop_time(){
     return; 
 }
 
+
 // ========================================
 // Retrieve metrics
 // ========================================
@@ -130,35 +132,50 @@ uint32_t longest_loop_time(){
     return max_loop_time_us;
 }
 
-uint32_t fetch_cpu_frequency(){
+uint32_t esp_cpu_frequency(){
+    return getCpuFrequencyMhz();
+}
+
+float esp_cpu_temperature(){
+    return temperatureRead();
+}
+
+uint8_t esp_cpu0_utilisation(){  // no native mechanisiam to fetch 
     return 0;
-
 }
 
-float fetch_cpu_temperature(){
-return 0.0f;
+uint8_t esp_cpu1_utilisation(){  // no native mechanisiam to fetch 
+    return 0;
 }
 
-uint8_t fetch_cpu0_utilisation(){
-return 0;
+uint32_t esp_free_heap(){
+    return ESP.getFreeHeap();
 }
 
-uint8_t fetch_cpu1_utilisation(){
-return 0;
+uint32_t esp_min_free_heap(){
+    return ESP.getMinFreeHeap();
 }
 
-uint32_t free_heap(){
-return 0;
+
+uint32_t esp_largest_free_mem_block(){
+    return ESP.getMaxAllocHeap(); 
 }
 
-uint32_t min_free_heap(){
-return 0;
-}
+uint8_t esp_fragmentation(){
+    // check what memory is avaliable
+    uint32_t free_heap = ESP.getFreeHeap();
 
-uint32_t largest_free_mem_block(){
- return 0;
-}
+    // prevent 0 division errors
+    if(free_heap = 0){
+        return 100; 
+    }
 
-uint32_t mem_fragmentation(){
-return 0;
+    // find the biggest chunk avaliable
+    uint32_t max_avaliable_heap = ESP.getMaxAllocHeap(); 
+
+    // calculate the fragmentatiob percentage (0 = good / 100 = out of memeory)
+    uint8_t fragmentation = 100 - (max_avaliable_heap * 100) / free_heap;
+
+    return fragmentation; 
+
 }

@@ -36,12 +36,12 @@ const TELEMETRY_PARAMETER_MAP = {
         unit: "s",
         graphable: true
     },
-        "ESP-32 minimum loop time": {
+    "ESP-32 minimum loop time": {
         field: "ESP_min_loop",
         unit: "us",
         graphable: true
     },
-        "ESP-32 maximum loop time": {
+    "ESP-32 maximum loop time": {
         field: "ESP_max_loop",
         unit: "us",
         graphable: true
@@ -49,6 +49,36 @@ const TELEMETRY_PARAMETER_MAP = {
     "ESP-32 average loop time": {
         field: "ESP_avg_loop",
         unit: "us",
+        graphable: true
+    },
+    "ESP-32-cpu-frequancy": {
+        field: "ESP_cpu_frq",
+        unit: "Hz",
+        graphable: true
+    },
+    "ESP-32-cpu-temp": {
+        field: "ESP_cpu_temp",
+        unit: "°C",
+        graphable: true
+    },
+    "ESP-32-free-heap": {
+        field: "ESP_free_heap",
+        unit: "Bytes",
+        graphable: true
+    },
+    "ESP-32-min-heap": {
+        field: "ESP_min_heap",
+        unit: "Bytes",
+        graphable: true
+    },
+    "ESP-32-max-heap": {
+        field: "ESP_max_mem",
+        unit: "Hz",
+        graphable: true
+    },
+    "ESP-32 fragmentation": {
+        field: "ESP_frag",
+        unit: "Hz",
         graphable: true
     },
     "Vehicle state":{

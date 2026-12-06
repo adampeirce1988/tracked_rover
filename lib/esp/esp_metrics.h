@@ -20,20 +20,20 @@ uint32_t longest_loop_time();
 // Processor information
 // ========================================
 
-uint32_t fetch_cpu_frequency();
-float fetch_cpu_temperature();
-uint8_t fetch_cpu0_utilisation();
-uint8_t fetch_cpu1_utilisation();
+uint32_t esp_cpu_frequency();
+float esp_cpu_temperature();
+uint8_t esp_cpu0_utilisation();
+uint8_t esp_cpu1_utilisation();
 
 
 // ========================================
 // Memory health
 // ========================================
 
-uint32_t free_heap();
-uint32_t min_free_heap();
-uint32_t largest_free_mem_block();
-uint8_t mem_fragmentation();
+uint32_t esp_free_heap();
+uint32_t esp_min_free_heap();
+uint32_t esp_largest_free_mem_block();
+uint8_t esp_fragmentation();
 
 
 #endif

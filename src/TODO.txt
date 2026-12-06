@@ -18,15 +18,12 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 
 
 [FIXED]:
-- added esp runtime metric for loop time 
-- added esp runtime metric for min loop time 
-- added esp runtime metric for max loop time 
-- added esp runtime metric for avg loop time 
-- added a 5s delay before an loop monitoring is started to allow for setup. 
-
 
 
 [TODO]: 
+- carry out testing of updated telemetry packets
+- URGENT create a Gzip for charts.s libary to reduce seving time 
+- Move all webpage serving to the ESP-IDF server and remove from the loop core. 
 - run browser testing via console VehicleTelemetry.runTest() to the diagnostic tab. 
 - Remove test code once battery mornitoring capabillitys are created 
 - Add functionalily to disable the update buttons if the vehicle is not in update. 

@@ -11,6 +11,15 @@ struct low_speed_telemetry_data_t {
     int8_t wifi_signal = 0; 
     const char* wifi_mode = "---";  
     uint8_t wifi_mode_id = 0;
+
+    uint32_t cpu_frequancy = 0; 
+    float cpu_tempreture = 0; 
+    uint32_t free_heep = 0; 
+    uint32_t min_free_heep = 0; 
+    uint32_t largest_free_meme_chunk = 0; 
+    uint8_t memory_fragmentation = 0; 
+
+
 };
 
 struct high_speed_telemetry_data_t {

@@ -16,6 +16,12 @@ String generate_ls_telemetry_json_string(const low_speed_telemetry_data_t& data)
     doc["wifi_mode"] = data.wifi_mode;
     doc["wifi_mode_id"] = data.wifi_mode_id;
     doc["wifi_signal"] = data.wifi_signal;
+    doc["ESP_cpu_frq"] = data.cpu_frequancy;
+    doc["ESP_cpu_temp"] = data.cpu_tempreture;
+    doc["ESP_free_heap"] = data.free_heep;
+    doc["ESP_min_heap"] = data.min_free_heep;
+    doc["ESP_max_mem"]= data.largest_free_meme_chunk;
+    doc["ESP_frag"] = data.memory_fragmentation; 
     String json_output; 
 
     serializeJson(doc, json_output);
