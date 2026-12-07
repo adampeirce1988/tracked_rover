@@ -2,6 +2,7 @@
 
 #include <stdint.h> 
 #include <Arduino.h>
+#include "esp_metrics.h"
 
 
 // ================================================================
@@ -63,8 +64,6 @@ void record_loop_time(){
         return; 
     }
 
-
-
     // Calculate the loop time 
     uint32_t loop_time = loop_timestamp - last_loop_timestamp;
 
@@ -106,11 +105,6 @@ void record_loop_time(){
 
     // store the last loop time stamp 
     last_loop_timestamp = loop_timestamp;
-
-    if(loop_time > 5000){
-        Serial.print("Loop time: ");
-        Serial.println(loop_time); 
-    }
 
     return; 
 }

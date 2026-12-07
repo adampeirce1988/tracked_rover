@@ -11,13 +11,13 @@ ROAD MAP
 
     3.01 Add ESP.cpp & esp.h.....................................................✅ 30/11
     3.02 create the API frame works for the module...............................✅ 30/11
-    3.03 Add max loop timer 
-    3.04 Add average loop timer (50 samples)
-    3.05 Add free heep 
-    3.06 Add min free heap
-    3.07 Add max alloc heap
-    3.08 Add CPU feequancy 
-    3.09 Add CPU tempreture
+    3.03 Add max loop timer......................................................✅ 06/12
+    3.04 Add average loop timer (10 samples).....................................✅ 06/12
+    3.05 Add free heep...........................................................✅ 06/12
+    3.06 Add min free heap.......................................................✅ 06/12
+    3.07 Add max alloc heap......................................................✅ 06/12
+    3.08 Add CPU feequancy ......................................................✅ 06/12
+    3.09 Add CPU tempreture......................................................✅ 06/12
     3.10 Add connecte Clients (check current implimentation in server.h)
 
     4.01 connect the ESP & arduio mega via the serial connectoion 

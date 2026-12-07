@@ -53,7 +53,7 @@ const TELEMETRY_PARAMETER_MAP = {
     },
     "ESP-32-cpu-frequancy": {
         field: "ESP_cpu_frq",
-        unit: "Hz",
+        unit: "MHz",
         graphable: true
     },
     "ESP-32-cpu-temp": {
@@ -73,12 +73,12 @@ const TELEMETRY_PARAMETER_MAP = {
     },
     "ESP-32-max-heap": {
         field: "ESP_max_mem",
-        unit: "Hz",
+        unit: "Bytes",
         graphable: true
     },
     "ESP-32 fragmentation": {
         field: "ESP_frag",
-        unit: "Hz",
+        unit: "%",
         graphable: true
     },
     "Vehicle state":{
@@ -161,7 +161,7 @@ function initialiseParameterSelection()
             if (selectedCount > MAX_SELECTED_PARAMETERS)
             {
                 checkbox.checked = false;
-                console.warn(`Maximum of ${MAX_SELECTE_PARANETERS} parameters selected.`);
+                console.warn(`Maximum of ${MAX_SELECTED_PARAMETERS} parameters selected.`);
             }
 
             //update live data widget & parameter coumt 
@@ -240,7 +240,7 @@ function updateParameterCount(){
 
     if(!row){
         return;
-    } s
+    }
 
     // Identify the selected parameters 
     const parameterName = row.querySelector("label span")?.textContent.trim();

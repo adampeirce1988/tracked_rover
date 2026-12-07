@@ -160,7 +160,7 @@ static void register_diagnostics_route(){
         File file = LittleFS.open("/pages/diagnostics.html", "r");
 
         if(!file){
-            server.send(200, "text/plain", "failed to open Diagostics.html"); 
+            server.send(500, "text/plain", "failed to open Diagostics.html"); 
             return; 
         }
 
@@ -282,6 +282,7 @@ static void register_controler_css_route(){
 
         if(!file){
             server.send(500, "text/plain", "failed to open controler.css"); 
+            return;
         }
 
         server.streamFile(file, "text/css"); 

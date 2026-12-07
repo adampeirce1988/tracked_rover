@@ -1,4 +1,3 @@
-feat: complete sensor data dashboard telemetry and graph integration  
 
 PlatformIO command to Load littleFS files: pio run -t uploadfs
 
@@ -18,6 +17,7 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 
 
 [FIXED]:
+
 
 
 [TODO]: 
