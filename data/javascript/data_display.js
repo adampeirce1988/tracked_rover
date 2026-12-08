@@ -32,52 +32,52 @@ let telemetryChart = null;
 const TELEMETRY_PARAMETER_MAP = {
     
     "ESP-32 runtime": {
-        field: "ESP_runtime",
+        field: "esp_runtime",
         unit: "s",
         graphable: true
     },
     "ESP-32 minimum loop time": {
-        field: "ESP_min_loop",
+        field: "esp_min_loop",
         unit: "us",
         graphable: true
     },
     "ESP-32 maximum loop time": {
-        field: "ESP_max_loop",
+        field: "esp_max_loop",
         unit: "us",
         graphable: true
     },
     "ESP-32 average loop time": {
-        field: "ESP_avg_loop",
+        field: "esp_avg_loop",
         unit: "us",
         graphable: true
     },
     "ESP-32-cpu-frequancy": {
-        field: "ESP_cpu_frq",
+        field: "esp_cpu_frq",
         unit: "MHz",
         graphable: true
     },
     "ESP-32-cpu-temp": {
-        field: "ESP_cpu_temp",
+        field: "esp_cpu_temp",
         unit: "°C",
         graphable: true
     },
     "ESP-32-free-heap": {
-        field: "ESP_free_heap",
+        field: "esp_free_heap",
         unit: "Bytes",
         graphable: true
     },
     "ESP-32-min-heap": {
-        field: "ESP_min_heap",
+        field: "eps_min_heap",
         unit: "Bytes",
         graphable: true
     },
     "ESP-32-max-heap": {
-        field: "ESP_max_mem",
+        field: "esp_max_mem",
         unit: "Bytes",
         graphable: true
     },
     "ESP-32 fragmentation": {
-        field: "ESP_frag",
+        field: "esp_frag",
         unit: "%",
         graphable: true
     },
@@ -108,6 +108,12 @@ const TELEMETRY_PARAMETER_MAP = {
         unit: "dBm",
         graphable: true 
     },
+    "Wi-Fi clients": {
+        field: "ws_clients",
+        unit: "",
+        graphable: true 
+    },
+
 
 };
 

@@ -484,12 +484,12 @@ static void register_main_menu_route(){
 
 static void register_charts_js_route(){
 
-    server.on("/javascript/vendor/chart.umd.min.js", HTTP_GET, [](){
+    server.on("/javascript/vendor/chart.umd.min.js.gz", HTTP_GET, [](){
 
-        File file = LittleFS.open("/javascript/vendor/chart.umd.min.js", "r");
+        File file = LittleFS.open("/javascript/vendor/chart.umd.min.js.gz", "r");
 
         if(!file){
-            server.send(500, "text/plane", "Failed to open /javascript/vendor/chart.umd.min.js");
+            server.send(500, "text/plane", "Failed to open /javascript/vendor/chart.umd.min.js.gz");
         }
 
         server.streamFile(file, "application/javascript");

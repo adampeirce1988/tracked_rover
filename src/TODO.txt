@@ -19,15 +19,11 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 [FIXED]:
 
 
-
 [TODO]: 
-- carry out testing of updated telemetry packets
-- URGENT create a Gzip for charts.s libary to reduce seving time 
 - Move all webpage serving to the ESP-IDF server and remove from the loop core. 
 - run browser testing via console VehicleTelemetry.runTest() to the diagnostic tab. 
 - Remove test code once battery mornitoring capabillitys are created 
 - Add functionalily to disable the update buttons if the vehicle is not in update. 
-- add basic controler display ready to send the values via json 
 - impliment a file system uploader 
 - impliment a diagnostic tab and allow test to be completed and accessed
 - remove function void esp_update_reboot(); if the rebot is handled by the FSM.

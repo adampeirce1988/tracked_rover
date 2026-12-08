@@ -16,12 +16,13 @@ String generate_ls_telemetry_json_string(const low_speed_telemetry_data_t& data)
     doc["wifi_mode"] = data.wifi_mode;
     doc["wifi_mode_id"] = data.wifi_mode_id;
     doc["wifi_signal"] = data.wifi_signal;
-    doc["ESP_cpu_frq"] = data.cpu_frequancy;
-    doc["ESP_cpu_temp"] = data.cpu_tempreture;
-    doc["ESP_free_heap"] = data.free_heep;
-    doc["ESP_min_heap"] = data.min_free_heep;
-    doc["ESP_max_mem"]= data.largest_free_meme_chunk;
-    doc["ESP_frag"] = data.memory_fragmentation; 
+    doc["ws_clients"] = data.connected_clients;
+    doc["esp_cpu_frq"] = data.cpu_frequancy;
+    doc["esp_cpu_temp"] = data.cpu_tempreture;
+    doc["esp_free_heap"] = data.free_heep;
+    doc["esp_min_heap"] = data.min_free_heep;
+    doc["esp_max_mem"]= data.largest_free_meme_chunk;
+    doc["esp_frag"] = data.memory_fragmentation; 
     String json_output; 
 
     serializeJson(doc, json_output);
@@ -36,10 +37,10 @@ String generate_hs_telemetry_json_string(const high_speed_telemetry_data_t& data
 
     doc["type"] = "hs_telemetry";   
 
-    doc["ESP_runtime"] = data.run_time; 
-    doc["ESP_min_loop"] = data.esp_min_loop_time;
-    doc["ESP_max_loop"] = data.esp_max_loop_time; 
-    doc["ESP_avg_loop"] = data.esp_avg_loop_time;
+    doc["esp_runtime"] = data.run_time; 
+    doc["esp_min_loop"] = data.esp_min_loop_time;
+    doc["esp_max_loop"] = data.esp_max_loop_time; 
+    doc["esp_avg_loop"] = data.esp_avg_loop_time;
 
     doc["acc_x"] = "0.12";          // (m/s2) 
     doc["acc_y"] = "-0.48";         // (m/s2) 

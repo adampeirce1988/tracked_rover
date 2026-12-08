@@ -16,12 +16,6 @@
 #define DEBUG_FILE DBG_WIFI
 
 //=============================================================================*
-// Internal Functions
-//=============================================================================*
-
-static esp_err_t websocket_handler(httpd_req_t *request);
-
-//=============================================================================*
 // Websocket Configuration (CONFIG) 
 //=============================================================================*
 
@@ -33,6 +27,7 @@ constexpr uint8_t max_conected_clients =     2;       // Max no of clients
 constexpr size_t max_telemetry_packet_size =   512; // Max packet size refine later once telemetry is full assembled
 constexpr uint8_t broadcast_queue_capacatiy =  4;   // max capacity of telemetry queue (reduce ince the max queue size is recorded)
 constexpr uint8_t max_queue_attempts =         5;   // max amount of attemps to queue a message      
+
 
 /*=============================================================================*
  * WebSocket Runtime State
@@ -474,4 +469,37 @@ static void websocket_send_message(const websocket_broadcast_t& message){
                 DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_WARN, "WSCK", "Failed to broadcast WebSocket message");
         }
     }
+}
+
+
+/*=============================================================================*
+ * WebSocket Client Count
+*=============================================================================*/
+
+uint8_t websocket_connected_client_count(){
+
+    uint8_t connected_client_count = 0; 
+
+    // no clients connected
+    if(websocket_server == NULL){
+        return 0;
+    }
+
+    // Retreive conected clients sockets
+    size_t client_count = max_conected_clients; 
+    int client_fds[max_conected_clients]; 
+
+    // fetch the client list
+    if(httpd_get_client_list(websocket_server, &client_count, client_fds) != ESP_OK){
+        return 0; 
+    }
+
+    // Count the active websocket connections
+    for(size_t i = 0; i < client_count; i++){
+        if(httpd_ws_get_fd_info(websocket_server, client_fds[i]) == HTTPD_WS_CLIENT_WEBSOCKET){
+            connected_client_count ++; 
+        }
+    }  
+
+    return connected_client_count; 
 }
