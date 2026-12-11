@@ -1,26 +1,28 @@
 ROAD MAP 
 
-    1.01 complete Sensor Data interface..........................................✅ 28/11
-    1.02 intergrate all avalible ESP-32 data into telemetry......................✅ 28/11
-    1.03 refactor all data dispaly code..........................................✅ 28/11
+    1.01 complete Sensor Data interface...............................................✅ 28/11
+    1.02 intergrate all avalible ESP-32 data into telemetry...........................✅ 28/11
+    1.03 refactor all data dispaly code...............................................✅ 28/11
 
-    2.01 Wire frame the diagnostice page.........................................✅ 29/11
-    2.02 Wire frame the controeler...............................................✅ 29/11
-    2.03 Create basic CSS for diagnostic & add a Server.on route.................✅ 30/11
-    2.04 Create basic CSS For controlwe & add a Sever.on route ..................✅ 30/11
+    2.01 Wire frame the diagnostice page..............................................✅ 29/11
+    2.02 Wire frame the controeler....................................................✅ 29/11
+    2.03 Create basic CSS for diagnostic & add a Server.on route......................✅ 30/11
+    2.04 Create basic CSS For controlwe & add a Sever.on route .......................✅ 30/11
 
-    3.01 Add ESP.cpp & esp.h.....................................................✅ 30/11
-    3.02 create the API frame works for the module...............................✅ 30/11
-    3.03 Add max loop timer......................................................✅ 06/12
-    3.04 Add average loop timer (10 samples).....................................✅ 06/12
-    3.05 Add free heep...........................................................✅ 06/12
-    3.06 Add min free heap.......................................................✅ 06/12
-    3.07 Add max alloc heap......................................................✅ 06/12
-    3.08 Add CPU feequancy ......................................................✅ 06/12
-    3.09 Add CPU tempreture......................................................✅ 06/12
-    3.10 Add connecte Clients (check current implimentation in server.h).........✅ 07/12
+    3.01 Add ESP.cpp & esp.h..........................................................✅ 30/11
+    3.02 create the API frame works for the module....................................✅ 30/11
+    3.03 Add max loop timer...........................................................✅ 06/12
+    3.04 Add average loop timer (10 samples)..........................................✅ 06/12
+    3.05 Add free heep................................................................✅ 06/12
+    3.06 Add min free heap............................................................✅ 06/12
+    3.07 Add max alloc heap...........................................................✅ 06/12
+    3.08 Add CPU feequancy ...........................................................✅ 06/12
+    3.09 Add CPU tempreture...........................................................✅ 06/12
+    3.10 Add connecte Clients (check current implimentation in server.h)..............✅ 07/12
 
-    4.01 remove the charts.js libary and cover the file to a Gzip
+    4.01 remove the charts.js libary and cover the file to a Gzip.....................✅ 08/12
+    4.02 inpliment parameter map to reduce the jason packet size 
+    4.03 convet sever calls to the ESP_IDF to prevent serve calls blocking the loopgit 
 
     5.01 connect the ESP & arduio mega via the serial connectoion 
     5.02 Impliment the transport code on the arduino 
