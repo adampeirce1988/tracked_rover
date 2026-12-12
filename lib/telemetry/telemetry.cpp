@@ -18,7 +18,7 @@ static low_speed_telemetry_data_t ls_telemetry_data;
 void telemetry_init(){ 
 
     // one time called values
-    ls_telemetry_data.cpu_frequancy = esp_cpu_frequency();
+    ls_telemetry_data.cpu_frequency = esp_cpu_frequency();
 
     // Populate available telemetry
     low_speed_telemetry_fetch_data();
@@ -39,10 +39,10 @@ void low_speed_telemetry_fetch_data (){
     ls_telemetry_data.connected_clients = websocket_connected_client_count();      // fetch the current clients connected to the web socket   
 
 
-    ls_telemetry_data.cpu_tempreture = esp_cpu_temperature(); 
-    ls_telemetry_data.free_heep = esp_free_heap(); 
-    ls_telemetry_data.min_free_heep = esp_min_free_heap(); 
-    ls_telemetry_data.largest_free_meme_chunk = esp_largest_free_mem_block(); 
+    ls_telemetry_data.cpu_temperature = esp_cpu_temperature(); 
+    ls_telemetry_data.free_heap = esp_free_heap(); 
+    ls_telemetry_data.min_free_heap = esp_min_free_heap(); 
+    ls_telemetry_data.largest_free_mem_block = esp_largest_free_mem_block(); 
     ls_telemetry_data.memory_fragmentation = esp_fragmentation(); 
 
 }

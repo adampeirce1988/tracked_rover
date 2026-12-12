@@ -1,33 +1,21 @@
+
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <stddef.h>
 #include <atomic>
 
 #include "esp_http_server.h"
 
 #include "debug.h"
 #include "system.h"
-
+#include "server_config.h"
 
 //=============================================================================*
 // Debug
 //=============================================================================*
 
 #define DEBUG_FILE DBG_WIFI
-
-//=============================================================================*
-// Websocket Configuration (CONFIG) 
-//=============================================================================*
-
-constexpr uint16_t web_socket_port_number =  81;      // Defines the port no of the web socket. 
-constexpr size_t max_message_size =          256;     // Max lengh of websocket payload 
-constexpr uint8_t max_conected_clients =     2;       // Max no of clients
-
-// web socket ring buffer
-constexpr size_t max_telemetry_packet_size =   512; // Max packet size refine later once telemetry is full assembled
-constexpr uint8_t broadcast_queue_capacatiy =  4;   // max capacity of telemetry queue (reduce ince the max queue size is recorded)
-constexpr uint8_t max_queue_attempts =         5;   // max amount of attemps to queue a message      
-
 
 /*=============================================================================*
  * WebSocket Runtime State
@@ -43,14 +31,20 @@ struct websocket_broadcast_t {
 };
 
 // Broadcast queue.
-static websocket_broadcast_t broadcast_queue[broadcast_queue_capacatiy];
+static websocket_broadcast_t broadcast_queue[broadcast_queue_capacity];
 static uint8_t broadcast_queue_head = 0;
 static uint8_t broadcast_queue_tail = 0;
 static uint8_t broadcast_queue_count = 0;
 
+// Atomic counter for counting lost packets due to queue overflow
+static std::atomic<uint32_t> websocket_dropped_packets{0}; 
+
+
 // Atomic flags for queue access and worker scheduling.
 static std::atomic<bool> broadcast_queue_locked{false};
 static std::atomic<bool> broadcast_pending{false};
+
+
 
 
 /*=============================================================================*
@@ -83,7 +77,7 @@ void websocket_init()
 
     // configure the websocket
     config.server_port = web_socket_port_number;      // Run the WebSocket server on port (default 81)
-    config.max_open_sockets = max_conected_clients;   // configure maximum allowed clients (default 2)
+    config.max_open_sockets = max_connected_clients;   // configure maximum allowed clients (default 2)
 
     // Start the ESP-IDF HTTP server.
     if (httpd_start(&websocket_server, &config) != ESP_OK){
@@ -241,18 +235,19 @@ static esp_err_t websocket_handler(httpd_req_t *request){
 *=============================================================================*/
 
 // Add a message to the broadcast queue for transmission by the HTTP server task.
-void web_socket_broadcast_text(const String message){
+void web_socket_broadcast_text(const char* message){
 
     // check that the server is running. 
     if(websocket_server == NULL || message == nullptr){
-        DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_ERROR, "WSCK", "Failed to boradcast telemety");
+        DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_ERROR, "WSCK", "Failed to broadcast telemetry");
         return;
     }
 
-    //attemp to queue the message up to max_attemps
+    //attempt to queue the message up to max_queue_attemps
     for(uint8_t attempts = 0; attempts < max_queue_attempts; attempts++ ){
-        // add the message to the broadcast queue using c_str() to converto to char*. 
-        if(websocket_queue_message(message.c_str())){
+
+        // Add a message to the broadcast queue, retrying if access is temporarily unavailable.
+        if(websocket_queue_message(message)){
 
             websocket_schedule_broadcast();
 
@@ -260,10 +255,13 @@ void web_socket_broadcast_text(const String message){
             return; 
         }
 
+
         DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_DEBUG, "WSCK", "Broadcast queue attempt failed"); 
     }
 
     // all attempts failed
+    websocket_dropped_packets.fetch_add(1, std::memory_order_relaxed); // Increment the dropped-packet counter once all queue attempts have failed.
+
     DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_WARN, "WSCK", "Failed to add message to broadcast queue"); 
 }
 
@@ -286,7 +284,7 @@ static bool websocket_queue_message(const char* message){
         return false; 
     }
 
-    size_t message_length = strlen(message);
+    size_t message_length = strnlen(message, max_telemetry_packet_size);
 
     if(message_length == 0 || message_length >= max_telemetry_packet_size){
 
@@ -295,24 +293,25 @@ static bool websocket_queue_message(const char* message){
         return false; 
     }
 
-    // drop the incomming message if the queue is full 
-    if(broadcast_queue_count == broadcast_queue_capacatiy){
-
+    // Reject the incoming message if the queue is full.
+    if(broadcast_queue_count == broadcast_queue_capacity ){
+    
         DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_ERROR, "WSCK", "Websocket broadcast queue full: incoming message droped");
         websocket_queue_unlock();
+
         return false; 
     }
 
 
-    // copy new message into the next avaliable slot
+    // Copy new message into the next avaliable slot
     websocket_broadcast_t& slot = broadcast_queue[broadcast_queue_head];
 
     memcpy(slot.message, message, message_length);
     slot.message[message_length] = '\0'; 
     slot.length = message_length; 
 
-    // advance the write possition
-    broadcast_queue_head = (broadcast_queue_head + 1) % broadcast_queue_capacatiy;
+    // Advance the write possition
+    broadcast_queue_head = (broadcast_queue_head + 1) % broadcast_queue_capacity ;
     broadcast_queue_count ++; 
 
     websocket_queue_unlock();
@@ -340,7 +339,7 @@ static bool websocket_queue_pop(websocket_broadcast_t& message){
     // coppy the oldest message out of the queue
     message = broadcast_queue[broadcast_queue_tail]; 
 
-    broadcast_queue_tail = (broadcast_queue_tail+ 1) % broadcast_queue_capacatiy;
+    broadcast_queue_tail = (broadcast_queue_tail+ 1) % broadcast_queue_capacity ;
     broadcast_queue_count --; 
 
     // release exclusive access to the queue 
@@ -353,15 +352,17 @@ static bool websocket_queue_pop(websocket_broadcast_t& message){
 // Attempt to acquire exclusive access to the broadcast queue.
 // Returns true if the lock was acquired, or false if another task holds it.
 static bool websocket_queue_lock(){
+
     bool expected = false; 
 
     return broadcast_queue_locked.compare_exchange_strong(expected, true, std::memory_order_acquire);
 }
 
 // Release exclusive access to the broadcast queue so another task can use it.
-static void websocket_queue_unlock()
-{
-    broadcast_queue_locked.store(false, std::memory_order_relaxed);
+static void websocket_queue_unlock(){
+
+    broadcast_queue_locked.store(false, std::memory_order_release);
+
 }
 
 
@@ -376,20 +377,20 @@ static void websocket_broadcast_worker(void* args){
 
     while(true){
 
-        // process all pending messages
+        // Process all pending messages
         while(websocket_queue_pop(message)){
             websocket_send_message(message);
         }
 
-        // release the pending flag 
+        // Clear the pending flag 
         broadcast_pending.store(false); 
 
-        // check if any massages arrived during the release of the pending flag
+        // Check if any massages arrived
         if(!websocket_queue_pop(message)){
             return; 
         }
         
-        // a message has arrive - continue processing the queue
+        // A message has arrive - continue processing the queue
         websocket_send_message(message);
     
     }
@@ -443,19 +444,19 @@ static void websocket_send_message(const websocket_broadcast_t& message){
         return;
     }
 
-    //preare the websocket frame
+    //Prepare the websocket frame
     httpd_ws_frame_t frame = {};
     frame.final = true; 
     frame.type = HTTPD_WS_TYPE_TEXT; 
     frame.payload = reinterpret_cast<uint8_t*>(const_cast<char*>(message.message)); 
     frame.len = message.length;
 
-    // retreive the connected client_file_description
-    int client_fds[max_conected_clients] ={};
-    size_t client_count = max_conected_clients;
+    // Retrieve the connected client file description
+    int client_fds[max_connected_clients] ={};
+    size_t client_count = max_connected_clients;
 
     if(httpd_get_client_list(websocket_server, &client_count, client_fds) != ESP_OK){
-        DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_ERROR, "WSCK", "Failed to retreive client websocket clients");
+        DEBUG_PRINT_MSG(DEBUG_FILE, DEBUG_ERROR, "WSCK", "Failed to retreive client Websocket clients");
         return; 
     }
     
@@ -485,9 +486,9 @@ uint8_t websocket_connected_client_count(){
         return 0;
     }
 
-    // Retreive conected clients sockets
-    size_t client_count = max_conected_clients; 
-    int client_fds[max_conected_clients]; 
+    // Retreive connected clients sockets
+    size_t client_count = max_connected_clients; 
+    int client_fds[max_connected_clients]; 
 
     // fetch the client list
     if(httpd_get_client_list(websocket_server, &client_count, client_fds) != ESP_OK){
@@ -502,4 +503,15 @@ uint8_t websocket_connected_client_count(){
     }  
 
     return connected_client_count; 
+}
+
+/*=============================================================================*
+ * Dropped Packeted Count
+*=============================================================================*/
+
+// Return the total number of telemetry packets that failed to enter the broadcast queue.
+
+uint32_t websocket_dropped_packet_count(){
+
+    return websocket_dropped_packets.load(std::memory_order_relaxed);
 }

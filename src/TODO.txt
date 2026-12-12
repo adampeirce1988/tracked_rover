@@ -17,9 +17,30 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 
 
 [FIXED]:
+- added debug messages for teacking telemetry pakcet length 
+- Basesline measurment low speed 20:31:04.856 > LS packet size: 286 bytes
+- Basline measurment high speed 20:31:04.904 > HS packet size: 197 bytes
+- Moved configuration to server_congif.h 
+- Changed websocket_queue_message to use a char* in palce of String to remove conversion 
+- Correcte typoes in config and updated websoket_internal.cpp 
+- Added an Atomic counter to track droped web socket packets due to a full broadcaster queue
+- Added websocket_droped_packet_count(); 
+- Reveiwd all ammended code and corrected any typos and comments 
+- Corrected gyro variable types (uint16_t -> float)
+- Resolved typos in the telemetry feilds
+- Updated all calls to telemetry verables to correct naming typos 
+- Added telemetry fields.h 
+- Created a field map for telemetry values
+- Implimented a scheam for the current telemetry values 
+- Added telemetry validation.h 
+- Added a validation macros for noth hs and ls packets 
+- Added compiler check to the telemetry values
+- verified that compiler errors are generated if the decleration types are missamatched 
+
 
 
 [TODO]: 
+- change telemetry tracking to debug function 
 - Move all webpage serving to the ESP-IDF server and remove from the loop core. 
 - run browser testing via console VehicleTelemetry.runTest() to the diagnostic tab. 
 - Remove test code once battery mornitoring capabillitys are created 

@@ -1,10 +1,9 @@
 #include <stdint.h>
 #include <Arduino.h>
-#include "debug.h"
 #include "json.h"
 #include "telemetry_internal.h"
 #include "telemetry_types.h"
-#include "web_socket_internal.h"
+#include "server.h"
 
 // configure frequancy of timers
 constexpr uint16_t HIGH_SPEED_INTERVAL_MS = 100;  //default  value 100ms
@@ -32,8 +31,9 @@ void run_telemetry_scheduler(){
         high_speed_timer = cache_millis;
 
         // send the telemetry data to the websocket queue
-        web_socket_broadcast_text(high_speed_data); 
-        
+        web_socket_broadcast_text(high_speed_data.c_str()); 
+
+        //Serial.printf("HS packet size: %u bytes\n", high_speed_data.length()); // temp debug prints packet size of HS Telemetry  
     }
 
     // run low speed telemetry
@@ -48,7 +48,9 @@ void run_telemetry_scheduler(){
         low_speed_timer = cache_millis; 
 
         // send the telemetry data to the websocket queue
-        web_socket_broadcast_text(low_speed_data); 
+        web_socket_broadcast_text(low_speed_data.c_str()); 
+        
+        //Serial.printf("LS packet size: %u bytes\n", low_speed_data.length()); // temp debug prints packet size of LS Telemetry 
     }
 
 }

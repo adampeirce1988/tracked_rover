@@ -1,3 +1,4 @@
+
 #ifndef SERVER_H
 #define SERVER_H
 
@@ -8,11 +9,12 @@
 //=============================================================================*
 
 void server_init();
-void server_run(); 
+void server_run();
 
-void web_socket_broadcast_text(const char* message); 
+// WebSocket interface
+void web_socket_broadcast_text(const char* message);
 
 uint8_t websocket_connected_client_count();
+uint32_t websocket_dropped_packet_count();
 
-
-#endif 
+#endif
