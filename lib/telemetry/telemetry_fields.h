@@ -26,8 +26,10 @@
     X(ls, D08, min_free_heap, uint32_t)\
     X(ls, D09, largest_free_mem_block, uint32_t)\
     X(ls, D10, memory_fragmentation, uint8_t)\
+    \
     /* Arduino Mega */ \
     /*X(ls, E01, reserved, type)*/ \
+    \
     /* MPU6050 */ \
     X(hs, F01, acc_x, float)\
     X(hs, F02, acc_y, float)\

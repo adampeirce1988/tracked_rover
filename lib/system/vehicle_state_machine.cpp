@@ -72,7 +72,7 @@ VEHICLE_STATE_RETURN_CODE run_vehicle_state(){
       
       // **DELETE** once handled via the web interface
       user_enable_simulation();  //***** DELETE ONCE HANDLED BY THE WEB INTERFACE ***** 
-      
+    
       // mount the LittleFS filesystem 
       filesystem_init(); 
       filesystem_list_files();  // move to diagnostic(HTML and will need to be availabel to run the page)
@@ -86,6 +86,10 @@ VEHICLE_STATE_RETURN_CODE run_vehicle_state(){
       
       // leave booting always transition to SAFE_STATE
       request_vehicle_state_change(VEHICLE_STATE::SAFE_STATE);
+
+      // Testing 
+      test_packet_writer(); // packet writer testing 
+      test_telemetry_packet_builders(); //  hs & ls packet tester
 
     break;
 

@@ -35,8 +35,13 @@ PlatformIO command to Load littleFS files: pio run -t uploadfs
 - Added telemetry validation.h 
 - Added a validation macros for noth hs and ls packets 
 - Added compiler check to the telemetry values
-- verified that compiler errors are generated if the decleration types are missamatched 
-
+- Verified that compiler errors are generated if the decleration types are missamatched 
+- Implimented packet_writter.h implimented class PacketWriter
+- Added ls packet builder to json.h 
+- Added hs packet builder to json.h
+- verified the hs & ls packets 
+- hs packet old packet size 197 bytes new 67 bytes 34.0% reduction 
+- ls packer old packet size 286 bytes new 152 bytes 53.1% reduction 
 
 
 [TODO]: 
